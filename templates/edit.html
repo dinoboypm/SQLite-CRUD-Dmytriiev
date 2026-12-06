@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування книги</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 15px; }
+        input, select, button { padding: 6px; margin: 6px 0; display: block; width: 100%; }
+    </style>
+</head>
+<body>
+    <h1>Редагувати запис #{{ book['id'] }}</h1>
+
+    <form method="POST">
+        <label>Назва:</label>
+        <input type="text" name="title" value="{{ book['title'] }}" required>
+
+        <label>Автор:</label>
+        <input type="text" name="author" value="{{ book['author'] }}" required>
+
+        <label>Рік:</label>
+        <input type="number" name="year" value="{{ book['year'] }}" required>
+
+        <label>Статус:</label>
+        <select name="status">
+            <option value="available" {% if book['status'] == 'available' %}selected{% endif %}>В наявності</option>
+            <option value="read" {% if book['status'] == 'read' %}selected{% endif %}>Прочитано</option>
+        </select>
+
+        <button type="submit">Зберегти зміни</button>
+        <a href="{{ url_for('index') }}">Назад до списку</a>
+    </form>
+</body>
+</html>
